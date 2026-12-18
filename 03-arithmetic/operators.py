@@ -1,4 +1,11 @@
-print(17 // 5, 17 % 5)
-print(-10 // 3, -10 % 3)
-print(2 ** 10)
-print(1234 % 10)
+a = 17
+b = 5
+
+# Print the results of the seven operators
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a // b)
+print(a % b)
+print(a ** b)
