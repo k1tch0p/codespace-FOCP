@@ -13,22 +13,25 @@ while choice != "0":
 
     # For choices 1–4: read the numbers and calculate the result
     if int(choice) == 1:
-        x = float(input())
-        y = float(input())
+        x = float(input("Enter the first number : "))
+        y = float(input("Enter the second number : "))
         print(x + y)
     elif int(choice) == 2:
-        x = float(input())
-        y = float(input())
+        x = float(input("Enter the first number : "))
+        y = float(input("Enter the second number : "))
         print(x - y)
     elif int(choice) == 3:    
-        x = float(input())
-        y = float(input())        
+        x = float(input("Enter the first number : "))
+        y = float(input("Enter the second number : "))
         print(x * y)
     elif int(choice) == 4: 
-        x = float(input())
-        y = float(input())        
+        x = float(input("Enter the first number : "))
+        y = float(input("Enter the second number : "))
         if (y != 0) : 
             print(x / y)
         else :
             print("Division not possible by zero.")    
-    
+    elif int(choice) == 0:
+        print("Goodbye!")
+    else : 
+        print("Unknown option")
