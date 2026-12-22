@@ -1,66 +1,131 @@
-# Expense register
+# Expense Register
 
-## Purpose of the program
+## Purpose
 
-The Expense Register is a simple Python application that allows users to record, view, and manage expenses.
+The Expense Register is a Python command-line application for recording and calculating expenses.
 
-The application stores expenses as positive whole cents (integers) to avoid floating-point rounding errors. Data is saved to a file so that expenses remain available after restarting the program.
+It allows users to:
+- Add expenses.
+- Display the total expenses.
+- Save expenses to a file.
+- Restore saved expenses after restarting.
+- Reject invalid amounts without stopping the application.
 
-## Requirements and acceptance criteria
+## Requirements
 
-1. **Add expenses:** Users can add expenses using positive whole cents.
-   - Example: Adding 100 cents and 250 cents results in a total of 350 cents.
+- Python 3.
+- A terminal or command-line environment.
+- No external Python packages required.
 
-2. **Display expenses:** Users can view their recorded expenses and their total.
+## Run
 
-3. **Persistent data:** Expenses are saved to a file and remain available after restarting the application.
+Start from the root of the `learn-python` repository.
 
-4. **Input validation:** The application rejects invalid amounts, including zero, negative values, and non-integer inputs.
-
-5. **Menu navigation:** The menu continues running until the user chooses to exit.
-   - An unknown menu option displays an error message without terminating the program.
-
-6. **Testing:** Automated tests verify expense calculations, input validation, menu behaviour, and data persistence.
-
-## Increment plan
-
-| ID | Increment | Expected result | Evidence |
-|---|---|---|---|
-| P01 | Requirements | Requirements and acceptance criteria documented. | README.md |
-| P02 | Menu | A working menu allows users to navigate the application. | Manual menu tests |
-| P03 | Persistence | Expenses can be saved and loaded from a file. | Save/load tests |
-| P04 | Validation | Invalid inputs are rejected appropriately. | Validation tests |
-| P05 | Integration and testing | All components work together correctly. | Automated test results |
-| P06 | Handover | Application and documentation are ready for use. | Final README and project review |
-
-## How to run
-
-1. Make sure Python 3 is installed.
-2. Open a terminal in the project directory.
-3. Run the application:
+Run the application:
 
 ```bash
-python main.py
+cd 19-final-project
+python3 main.py
 ```
 
-4. Follow the menu instructions to manage expenses.
+## Data format
+
+Expenses are stored in `expenses.txt`.
+
+- Each expense is represented by a positive integer.
+- The unit is cents.
+- Each amount occupies a separate line.
+- Data is saved after every valid addition.
+- Existing expenses are loaded when the application starts.
+
+Example:
+
+```text
+100
+250
+50
+```
+
+Total: 400 cents.
+
+The real expense file is excluded from Git using `.gitignore`.
 
 ## Tests
 
-Run the automated tests using:
+Run the automated tests from the project directory:
 
 ```bash
-python -m unittest discover -s tests
+python3 test_main.py
 ```
 
-The tests should verify:
+The tests cover:
 
-- Adding expenses and calculating totals.
-- Rejecting zero, negative, and non-integer amounts.
-- Handling unknown menu options without terminating.
-- Saving and restoring expenses correctly.
-- Preserving existing data after restarting the application.
+- Invalid text input.
+- Zero and negative amounts.
+- Valid positive amounts.
+- Total calculation for empty and populated lists.
+- Saving and loading expense records.
+- Persistence using a separate test data file.
 
-Tests must use separate temporary files or demonstration data to avoid overwriting real expense records.
+Expected successful output:
 
-**Note:** Acceptance criteria describe expected behaviour. Their presence in this document does not mean the application has already passed the tests.
+```text
+All tests passed!
+```
+
+Manual tests include:
+
+- Adding expenses.
+- Displaying the total.
+- Entering unknown menu options.
+- Rejecting invalid amounts.
+- Restarting the application and checking persistence.
+
+Test data is kept separate from real expense records.
+
+## Limitations
+
+- The application currently uses a command-line interface.
+- Expenses are stored as amounts in cents without categories or dates.
+- There is no expense editing or deletion feature.
+- The application does not provide a graphical interface.
+- Corrupted data files are not automatically repaired; the application stops to protect existing data.
+
+## Increment plan
+
+| ID | Increment | Result |
+|---|---|---|
+| P01 | Requirements | Defined project purpose and acceptance criteria. |
+| P02 | Menu | Implemented the interactive menu and expense calculations. |
+| P03 | Persistence | Added saving and loading of expenses. |
+| P04 | Validation | Added positive integer amount validation and error handling. |
+| P05 | Integration and tests | Added automated tests and checked application behaviour. |
+| P06 | Documentation and handover | Completed project documentation and prepared the final version. |
+
+## Commit history
+
+Add the actual Git commit addresses for each completed increment:
+
+- P01 – Requirements: `[Insert commit address]`
+- P02 – Menu: `[Insert commit address]`
+- P03 – Persistence: `[Insert commit address]`
+- P04 – Validation: `[Insert commit address]`
+- P05 – Integration and tests: `[Insert commit address]`
+- P06 – Documentation and handover: `[Insert commit address]`
+
+## Project structure
+
+```text
+19-final-project/
+├── README.md
+├── main.py
+├── test_main.py
+└── test_data/
+    └── test_expenses.txt
+```
+
+## Conclusion
+
+The Expense Register provides a simple way to record and calculate expenses using Python.
+
+The project demonstrates functions, lists, input validation, file handling, automated testing and documentation through six incremental development stages.
