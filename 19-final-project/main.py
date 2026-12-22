@@ -69,8 +69,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# Demonstration test code 2
-#
-# for text in ["abc", "0", "250"]:
-#     print(amount(text), end =" ")
